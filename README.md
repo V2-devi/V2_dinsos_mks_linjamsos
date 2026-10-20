@@ -43,6 +43,26 @@ Sistem informasi terpadu untuk manajemen data keluarga, Data Terpadu Kesejahtera
 
 ---
 
+## Tampilan Responsif
+
+- Navigasi staff dan verifikator menjadi menu yang dapat dibuka/tutup pada layar
+  hingga 1024px; sidebar desktop tetap tersedia pada layar yang lebih lebar.
+- Formulir, profil, filter, kartu statistik, dan tombol mengikuti lebar layar.
+  Tabel lebar tetap mempertahankan semua kolom dan dapat digeser secara horizontal
+  di area tabel, bukan menggeser seluruh halaman.
+- Modal menggunakan tinggi viewport dinamis dan isi yang dapat digulir agar aksi
+  tetap terjangkau pada layar pendek. Tab yang panjang dapat digeser horizontal.
+- Aturan bersama berada di [responsive.css](frontend/src/responsive.css), dimuat
+  setelah stylesheet halaman. Saat menambah grid, gunakan kelas bersama alih-alih
+  menetapkan jumlah kolom melalui inline style.
+
+Pemeriksaan tampilan: gunakan lebar 320px, 390px, 768px, 1024px, dan 1440px serta
+orientasi landscape. Periksa seluruh langkah pendaftaran, navigasi setiap role,
+filter/tabel, detail keluarga/aset, profil, dan modal panjang. Pastikan tidak ada
+scroll horizontal di halaman; scroll horizontal tabel dan tab memang disengaja.
+
+---
+
 ## 🛠️ Tech Stack
 
 | Kategori | Teknologi |

@@ -11,6 +11,7 @@ import { supabase } from "../../config/supabase";
 // ✅ IMPORT KOMPONEN ANAK
 import ValidasiBansos from "./validasibansos";
 import ValidasiPPKS from "./validasippks";
+import ResponsiveSidebar from "../../components/layout/ResponsiveSidebar";
 
 function VerifikatorDashboard() {
 
@@ -434,7 +435,7 @@ const handleOpenVerifikasi = (item) => {
 
   return (
     <div className="verifikator-layout relative">
-      <aside className="sidebar">
+      <ResponsiveSidebar>
         <div className="sidebar-brand" style={{ display: 'flex', justifyContent: 'center', width: '100%', padding: '15px 0' }}>
           <img src={logoSicadasDashboard} alt="Logo SICADAS" 
           className="sidebar-logo" 
@@ -476,7 +477,7 @@ const handleOpenVerifikasi = (item) => {
              <svg className="menu-icon" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg> Keluar
           </button>
         </nav>
-      </aside>
+      </ResponsiveSidebar>
       <main className="main-content">
         <header className="main-header">
           <h1 className="header-title">
@@ -566,7 +567,7 @@ const handleOpenVerifikasi = (item) => {
             <div className="dashboard-verifikator-wrapper" style={{ padding: '20px' }}>
               
               {/* HEADER HALAMAN & TOMBOL KEMBALI */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '25px' }}>
+              <div className="detail-heading" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '25px' }}>
                 <div>
                   <h2 className="section-title" style={{ margin: 0 }}>Review Laporan Kasus PPKS</h2>
                   <p style={{ color: '#64748b', margin: '5px 0 0 0', fontSize: '14px' }}>Tinjau dan berikan instruksi penanganan untuk kasus ini.</p>
@@ -590,7 +591,7 @@ const handleOpenVerifikasi = (item) => {
 
                 {/* 2. DATA TEMUAN LAPANGAN */}
                 <div style={{ paddingBottom: '20px', borderBottom: '1px solid #e2e8f0', marginBottom: '20px' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                  <div className="form-grid-2">
                     <div>
                       <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 'bold', display: 'block', marginBottom: '4px' }}>NAMA</span>
                       <div style={{ color: '#0f172a', fontWeight: '600', fontSize: '15px' }}>{selectedPPKSReview.nama_lengkap || "-"}</div>
@@ -653,7 +654,7 @@ const handleOpenVerifikasi = (item) => {
                 </div>
                 
                 {/* 5. TOMBOL AKSI VERIFIKATOR */}
-                <div style={{ gap: '15px', display: 'flex', marginTop: '25px', paddingTop: '20px', borderTop: '2px solid #e2e8f0' }}>
+                <div className="modal-actions" style={{ gap: '15px', display: 'flex', marginTop: '25px', paddingTop: '20px', borderTop: '2px solid #e2e8f0' }}>
                    <button 
                      type="button" 
                      style={{ flex: 1, padding: '15px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: 'bold', fontSize: '15px' }} 
@@ -719,10 +720,9 @@ const handleOpenVerifikasi = (item) => {
 
   {/* 🛡️ PENGAMAN: Cek apakah asetKeluarga adalah object DAN tidak kosong */}
 {asetKeluarga && typeof asetKeluarga === 'object' && Object.keys(asetKeluarga).length > 0 ? (
-  <div style={{
+  <div className="form-grid-2" style={{
     backgroundColor: '#f8fafc', padding: '15px', borderRadius: '8px',
-    border: '1px solid #e2e8f0', display: 'grid',
-    gridTemplateColumns: '1fr 1fr', gap: '10px 20px', fontSize: '13px'
+    border: '1px solid #e2e8f0', gap: '10px 20px', fontSize: '13px'
   }}>
       {Object.entries(asetKeluarga)
       .filter(([key]) => !['id', 'no_kk', 'created_at', 'updated_at', 'user_id'].includes(key))

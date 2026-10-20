@@ -1191,7 +1191,7 @@ const handleUpdateStatusPPKS = async (e, statusBaru) => {
       {activeMenu === "ppks" && activeTab === "detail_ppks" && selectedPPKSData && (
         <div className="tab-content-wrapper outline-box" style={{ animation: 'fadeInModal 0.3s ease-out' }}>
           
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #f1f5f9', paddingBottom: '20px', marginBottom: '25px' }}>
+          <div className="detail-heading" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #f1f5f9', paddingBottom: '20px', marginBottom: '25px' }}>
             <h2 style={{ color: '#234a66', margin: 0, fontSize: '20px', fontWeight: '800' }}>Tinjauan & Penanganan PPKS</h2>
             <button className="btn-search-outline" onClick={() => setActiveTab("data_ppks")} style={{ height: '36px' }}>&larr; Kembali ke Daftar PPKS</button>
           </div>
@@ -1515,7 +1515,7 @@ const handleUpdateStatusPPKS = async (e, statusBaru) => {
       ======================================================= */}
       {activeMenu === "lihat_dtsen" && activeTab === "detail_dtsen" && selectedDtsenData && (
         <div className="tab-content-wrapper outline-box" style={{ animation: 'fadeInModal 0.3s ease-out' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #f1f5f9', paddingBottom: '20px', marginBottom: '25px' }}>
+          <div className="detail-heading" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #f1f5f9', paddingBottom: '20px', marginBottom: '25px' }}>
             <h2 style={{ color: '#234a66', margin: 0, fontSize: '20px', fontWeight: '800' }}>Detail Data Terpadu Keluarga</h2>
             <button className="btn-search-outline" onClick={() => setActiveTab("data_dtsen")} style={{ height: '36px' }}>&larr; Kembali ke Daftar DTSEN</button>
           </div>
@@ -1797,7 +1797,7 @@ const handleUpdateStatusPPKS = async (e, statusBaru) => {
               </select>
             </div>
           </div>
-          <div className="stats-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
+          <div className="stats-grid stats-grid-2">
             <div className="stat-card-outline">
               <h4>Total Kasus Aktif Ditangani</h4>
               <div className="stat-number text-blue">{ppksAktif} <span>Kasus</span></div>
