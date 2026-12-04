@@ -443,7 +443,7 @@ const handleSubmitFotoPPKS = async (ppksId = null) => {
 
       console.log("PAYLOAD DIKIRIM:", payload);
 
-      const response = await fetch(`${API_URL}/keluarga`, {
+      const response = await fetch(`${API_URL}/keluarga/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -452,7 +452,10 @@ const handleSubmitFotoPPKS = async (ppksId = null) => {
         body: JSON.stringify(payload)
       });
 
-      const data = await response.json();
+      const contentType = response.headers.get("content-type") || "";
+      const data = contentType.includes("application/json")
+        ? await response.json()
+        : { detail: await response.text() };
       if (!response.ok) {
         const errorMsg = data.detail
           ? Array.isArray(data.detail)

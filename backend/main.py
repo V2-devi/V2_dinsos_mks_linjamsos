@@ -34,14 +34,6 @@ origins = [
 if frontend_url and frontend_url not in origins:
     origins.append(frontend_url)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
 app.include_router(auth_router)
 app.include_router(profile_router)
 app.include_router(admin_router)
@@ -52,4 +44,12 @@ app.include_router(aset_router)
 app.include_router(desil_router) 
 # app.include_router(data_io_router)
 app.include_router(anggota_router)
+
+app = CORSMiddleware(
+    app=app,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 

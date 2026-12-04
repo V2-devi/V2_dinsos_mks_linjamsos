@@ -3,7 +3,7 @@ from datetime import datetime
 from typing import Optional
 
 class Keluarga(BaseModel):
-  no_kk: str
+  no_kk: int
   alamat: str
   nama_kepala_keluarga: str
   kelurahan: str
