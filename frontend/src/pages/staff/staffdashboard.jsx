@@ -10,6 +10,7 @@ import { supabase } from "../../config/supabase";
 // ✅ IMPORT KOMPONEN YANG RAPI
 import UsulanBaru from "./usulanbaru";
 import Dtsen from "./dtsen";
+import ResponsiveSidebar from "../../components/layout/ResponsiveSidebar";
 
 function StaffDashboard() {
   const API_URL = import.meta.env.VITE_API_URL;
@@ -195,7 +196,7 @@ function StaffDashboard() {
   // =========================================
   return (
     <div className="staff-layout relative">
-      <aside className="sidebar">
+      <ResponsiveSidebar>
        <div className="sidebar-brand" style={{ display: 'flex', justifyContent: 'center', width: '100%', padding: '15px 0' }}>
           <img 
             src={logoSicadasDashboard} 
@@ -232,7 +233,7 @@ function StaffDashboard() {
              <svg className="menu-icon" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg> Keluar
           </button>
         </nav>
-      </aside>
+      </ResponsiveSidebar>
 
       <main className="main-content">
         <header className="main-header">
