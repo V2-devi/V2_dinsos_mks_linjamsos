@@ -2,9 +2,9 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios"; //
 import "./dashboard.css"; 
+import ResponsiveSidebar from "../../components/layout/ResponsiveSidebar";
 
-// ✅ IMPORT LOGO SICADAS VERSI LOGIN (LATAR GELAP / WARNA PUTIH) KARENA NAVBAR ADMIN BERWARNA BIRU GELAP
-import logoSicadas from "../../assets/logo_sicadas.png";
+import logoSicadas from "../../assets/logo_sicadas_col.png";
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -76,32 +76,64 @@ const fetchUsers = async () => {
   };
 
   return (
-    <div className="admin-container relative">
-      
-      {/* ================= NAVBAR ADMIN ================= */}
-      <nav className="admin-navbar">
-        <div className="navbar-left">
-          
-          {/* ✅ MENGGUNAKAN LOGO SICADAS VERSI PUTIH DAN MENGHAPUS TEKS REDUNDAN */}
-          <div className="branding-container-small" style={{ display: 'flex', alignItems: 'center' }}>
-            <img 
-              src={logoSicadas} 
-              alt="Logo SICADAS" 
-              className="branding-logo-small" 
-              style={{ height: '70px', width: 'auto', objectFit: 'contain' }} 
-            />
-          </div>
-          
+    <div className="staff-layout admin-dashboard-layout relative">
+      <ResponsiveSidebar>
+        <div className="sidebar-brand admin-sidebar-brand">
+          <img src={logoSicadas} alt="Logo SICADAS" className="sidebar-logo" />
         </div>
-        
-        <div className="navbar-right">
-          <button className="nav-logout-btn" onClick={() => navigate("/login")}>Keluar</button>
-        </div>
-      </nav>
 
-      {/* ================= MAIN CONTENT ================= */}
-      <main className="admin-content">
-        
+        <button
+          type="button"
+          className="sidebar-profile admin-sidebar-profile"
+          onClick={() => navigate("/adminprofile")}
+          title="Lihat profil admin"
+        >
+          <div className="profile-avatar-small">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c0-4 4-7 8-7s8 3 8 7"></path>
+            </svg>
+          </div>
+          <div className="profile-info">
+            <span className="profile-name">Administrator</span>
+            <span className="profile-nik">Akun Admin</span>
+          </div>
+        </button>
+
+        <nav className="sidebar-menu">
+          <button className="menu-item active" onClick={() => navigate("/admin")}>
+            <svg className="menu-icon" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+            </svg>
+            Dashboard Utama
+          </button>
+          <button className="menu-item" onClick={() => navigate("/datauser")}>
+            <svg className="menu-icon" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m16 0v-2a4 4 0 00-3-3.87M12 7a4 4 0 11-8 0 4 4 0 018 0zm8 4a4 4 0 10-3-6.87"></path>
+            </svg>
+            Data Pengguna
+          </button>
+          <button className="menu-item" onClick={() => navigate("/adminprofile")}>
+            <svg className="menu-icon" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 12a4 4 0 100-8 4 4 0 000 8zm-8 9a8 8 0 0116 0"></path>
+            </svg>
+            Profil Admin
+          </button>
+          <button className="menu-item admin-logout-item" onClick={() => navigate("/login")}>
+            <svg className="menu-icon" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+            </svg>
+            Keluar
+          </button>
+        </nav>
+      </ResponsiveSidebar>
+
+      <main className="main-content admin-dashboard-main">
+        <header className="main-header">
+          <h1 className="header-title">Dashboard Admin</h1>
+        </header>
+
+        <div className="content-body admin-dashboard-content">
         {/* ================= WELCOME BANNER ================= */}
         <div className="welcome-banner">
           <div className="banner-text">
@@ -152,7 +184,7 @@ const fetchUsers = async () => {
                 <tr key={user.id || Math.random()}>
                   <td>{user.nip || "-"}</td>
                   <td>
-                    <span style={{ padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: '700', backgroundColor: user.role === 'verifikator' ? '#fef08a' : user.role === 'admin' ? '#fecaca' : '#e0e7ff', color: user.role === 'verifikator' ? '#a16207' : user.role === 'admin' ? '#b91c1c' : '#1d4ed8' }}>
+                    <span className="admin-role-badge" style={{ padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: '700', backgroundColor: user.role === 'verifikator' ? '#fef08a' : user.role === 'admin' ? '#fecaca' : '#e0e7ff', color: user.role === 'verifikator' ? '#a16207' : user.role === 'admin' ? '#b91c1c' : '#1d4ed8' }}>
                       {user.role || "staff"}
                     </span>
                   </td>
@@ -191,7 +223,7 @@ const fetchUsers = async () => {
                 </tr>
               ))}
               {users.length === 0 && (
-                <tr><td colSpan="7" style={{ textAlign: 'center', padding: '20px' }}>Memuat data pengguna...</td></tr>
+                <tr><td colSpan="8" style={{ textAlign: 'center', padding: '20px' }}>Memuat data pengguna...</td></tr>
               )}
             </tbody>
           </table>
@@ -203,7 +235,7 @@ const fetchUsers = async () => {
             Lihat Selengkapnya &rarr;
           </button>
         </div>
-
+        </div>
       </main>
 
       {/* ================= MODAL SUKSES ================= */}
