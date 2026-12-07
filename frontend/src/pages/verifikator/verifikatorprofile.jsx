@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./verifikatorprofile.css"; 
 import logoLinjamsos from "../../assets/logo_sicadas.png";
+import { formatApiError } from "../../utils/formatApiError";
 
 function VerifikatorProfile() {
   const navigate = useNavigate();
@@ -19,6 +20,7 @@ function VerifikatorProfile() {
 // === STATE DATA PROFIL ===
   const [profileData, setProfileData] = useState({
     nama_lengkap: "",
+    nik: "",
     nip: "",
     email: "",
     no_hp: "",
@@ -28,7 +30,8 @@ function VerifikatorProfile() {
     alamat_instansi: "",
     nama_kepala_dinas: "",
     nip_kepala_dinas: "",
-    wilayah_kerja: "" // ✅ DITAMBAHKAN: State Wilayah Kerja
+    wilayah_kerja: "", // ✅ DITAMBAHKAN: State Wilayah Kerja
+    ...(user || {})
   });
 
 
@@ -45,6 +48,9 @@ function VerifikatorProfile() {
       );
 
       const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.detail || data.error || "Gagal memuat profil");
+      }
 
       console.log("PROFILE FROM BE:", data);
 
@@ -54,7 +60,9 @@ function VerifikatorProfile() {
 
       if (!profile) return;
 
-      setProfileData(profile);
+      const updatedUser = { ...(user || {}), ...profile };
+      localStorage.setItem("user", JSON.stringify(updatedUser));
+      setProfileData(updatedUser);
 
     } catch (error) {
 
@@ -116,6 +124,15 @@ const handleOpenEdit = () => {
   // =================================================
   const handleUpdateProfile = async () => {
     try {
+      const profilePayload = {
+        ...profileData,
+        nik: profileData.nik == null ? "" : String(profileData.nik),
+        nip: profileData.nip == null ? "" : String(profileData.nip),
+        nip_kepala_dinas: profileData.nip_kepala_dinas == null
+          ? ""
+          : String(profileData.nip_kepala_dinas)
+      };
+
       const res = await fetch(
         `${API_URL}/profile/${user.id}`,
         {
@@ -123,7 +140,7 @@ const handleOpenEdit = () => {
           headers: {
             "Content-Type": "application/json"
           },
-          body: JSON.stringify(profileData)
+          body: JSON.stringify(profilePayload)
         }
       );
 
@@ -131,7 +148,10 @@ const handleOpenEdit = () => {
 
       if (!res.ok) {
         console.error("UPDATE ERROR:", data);
-        return { success: false, error: data.detail || data.error || "Update gagal" };
+        return {
+          success: false,
+          error: formatApiError(data.detail || data.error || data, "Update gagal")
+        };
       }
 
       await fetchProfile();
@@ -206,6 +226,7 @@ const handleOpenEdit = () => {
             <h2 className="profile-section-title">Profile Verifikator</h2>
             <div className="profile-info-grid">
               <span className="grid-label">Nama Lengkap</span><span className="grid-colon">:</span><span className="grid-value">{profileData.nama_lengkap}</span>
+              <span className="grid-label">NIK</span><span className="grid-colon">:</span><span className="grid-value">{profileData.nik || "-"}</span>
               <span className="grid-label">NIP</span><span className="grid-colon">:</span><span className="grid-value">{profileData.nip}</span>
               <span className="grid-label">Email Aktif</span><span className="grid-colon">:</span><span className="grid-value">{profileData.email}</span>
               <span className="grid-label">No.HP</span><span className="grid-colon">:</span><span className="grid-value">{profileData.no_hp}</span>
@@ -258,8 +279,9 @@ const handleOpenEdit = () => {
                   <h3 className="section-subtitle">Data Pribadi Staff</h3>
                   <div className="form-grid-2">
                     <div className="form-group-modal"><label>Nama Lengkap</label><input type="text" name="nama_lengkap" value={profileData.nama_lengkap} onChange={handleInputChange} required /></div>
+                    <div className="form-group-modal"><label>NIK</label><input type="text" name="nik" value={profileData.nik || ""} onChange={handleInputChange} inputMode="numeric" pattern="[0-9]*" maxLength="16" /></div>
                     
-                    {/* INPUT NIK DIUBAH MENJADI DROPDOWN ROLE */}
+                    {/* Role akun */}
                     <div className="form-group-modal">
                       <label>Role</label>
                       <select name="role" value={profileData.role} onChange={handleInputChange} required style={{width:'100%', height:'40px', border:'1px solid #94a3b8', borderRadius:'6px', padding:'0 10px'}}>
@@ -269,7 +291,7 @@ const handleOpenEdit = () => {
                       </select>
                     </div>
 
-                    <div className="form-group-modal"><label>NIP</label><input type="text" name="nip" value={profileData.nip} onChange={handleInputChange} required /></div>
+                    <div className="form-group-modal"><label>NIP</label><input type="text" name="nip" value={profileData.nip} onChange={handleInputChange} required inputMode="numeric" pattern="[0-9]*" maxLength="18" /></div>
                     <div className="form-group-modal"><label>Email Aktif</label><input type="email" name="email" value={profileData.email} onChange={handleInputChange} required /></div>
                     <div className="form-group-modal"><label>No. HP</label><input type="text" name="no_hp" value={profileData.no_hp} onChange={handleInputChange} required /></div>
                     <div className="form-group-modal"><label>Alamat</label><input type="text" name="alamat" value={profileData.alamat} onChange={handleInputChange} required /></div>
@@ -297,7 +319,7 @@ const handleOpenEdit = () => {
                     <div className="form-group-modal"><label>Nama Instansi</label><input type="text" name="instansi" value={profileData.instansi} onChange={handleInputChange} required /></div>
                     <div className="form-group-modal"><label>Alamat Instansi</label><input type="text" name="alamat_instansi" value={profileData.alamat_instansi} onChange={handleInputChange} required /></div>
                     <div className="form-group-modal"><label>Nama Kepala Dinas</label><input type="text" name="nama_kepala_dinas" value={profileData.nama_kepala_dinas} onChange={handleInputChange} required /></div>
-                    <div className="form-group-modal"><label>NIP Kepala Dinas</label><input type="text" name="nip_kepala_dinas" value={profileData. nip_kepala_dinas} onChange={handleInputChange} required /></div>
+                    <div className="form-group-modal"><label>NIP Kepala Dinas</label><input type="text" name="nip_kepala_dinas" value={profileData.nip_kepala_dinas} onChange={handleInputChange} required inputMode="numeric" pattern="[0-9]*" maxLength="18" /></div>
                   </div>
                 </div>
 

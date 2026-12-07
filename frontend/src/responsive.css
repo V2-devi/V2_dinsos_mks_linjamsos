@@ -264,6 +264,11 @@ img {
     overflow: visible;
   }
 
+  .staff-layout > .sidebar,
+  .verifikator-layout > .sidebar {
+    display: none;
+  }
+
   .sidebar-toggle {
     display: flex;
     align-items: center;

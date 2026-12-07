@@ -420,7 +420,7 @@ const handleExport = () => {
     </select>
   </div>
 </div>
-            <div className="filter-group-top"><label>NIK (0-16)</label><input type="text" name="nik" className="input-custom" placeholder="Cari NIK..." value={filterTable.nik} onChange={handleFilterChange} /></div>
+            <div className="filter-group-top"><label>NIK (0-16)</label><input type="text" name="nik" className="input-custom" placeholder="Cari NIK..." value={filterTable.nik} onChange={handleFilterChange} inputMode="numeric" /></div>
             <div className="filter-group-top"><label>Nama</label><input type="text" name="nama_kepala_keluarga" className="input-custom" placeholder="Cari Nama..." value={filterTable.nama_kepala_keluarga} onChange={handleFilterChange} /></div>
           </div>
           {/* Ganti baris tombol lama Anda dengan blok di bawah ini */}
@@ -431,10 +431,10 @@ const handleExport = () => {
   </button>
 </div>          <div className="table-wrapper">
             <div className="table-responsive">
-              <table className="staff-table">
+              <table className="staff-table usulan-bansos-table">
                 <thead>
                   <tr>
-                    <th>Nama Kepala Keluarga</th>
+                    <th>Nama Kepala<br />Keluarga</th>
                     <th>NIK</th>
                     <th>No. KK</th>
                     <th>Kecamatan</th>
@@ -551,7 +551,7 @@ const handleExport = () => {
             <div className="modal-body">
               <form onSubmit={handleAddSubmit}>
                 <div className="form-grid-2">
-                  <div className="form-group-modal"><label>NIK*</label><input type="text" name="nik" value={formData.nik} onChange={(e) => setFormData({...formData, nik: e.target.value})} required maxLength="16" placeholder="Masukkan NIK 16 digit" /></div>
+                  <div className="form-group-modal"><label>NIK*</label><input type="text" name="nik" value={formData.nik} onChange={(e) => setFormData({...formData, nik: e.target.value})} required inputMode="numeric" pattern="[0-9]*" maxLength="16" placeholder="Masukkan NIK 16 digit" /></div>
                   <div className="form-group-modal"><label>No. Kartu Keluarga*</label><input type="text" name="no_kk" value={formData.no_kk} onChange={(e) => setFormData({...formData, no_kk: e.target.value})} required maxLength="16" placeholder="Masukkan No KK 16 digit" /></div>
                 </div>
                 <div className="form-grid-2">

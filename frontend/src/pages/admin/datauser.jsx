@@ -5,6 +5,7 @@ import "./datauser.css";
 // ✅ IMPORT LOGO SICADAS VERSI LOGIN (LATAR GELAP / WARNA PUTIH) AGAR SERAGAM DENGAN ADMIN DASHBOARD
 import logoSicadas from "../../assets/logo_sicadas.png";
 import axios from "axios";
+import { formatApiError } from "../../utils/formatApiError";
 
 function DataUser() {
   const API_URL = import.meta.env.VITE_API_URL;
@@ -149,6 +150,7 @@ function DataUser() {
 
     const newUserPayload = {
       id: Date.now(),
+      nik: formData.nik,
       nip: formData.nip,
       role: formData.role,
       password: formData.password,
@@ -184,14 +186,15 @@ function DataUser() {
       showSuccess();
     } catch (err) {
       console.error("Error add staff:", err);
-      const serverMessage =
+      const serverMessage = formatApiError(
         err.response?.data?.detail ||
         err.response?.data?.error ||
         err.response?.data?.message ||
-        err.message ||
-        "Gagal membuat staff di server.";
+        err.message,
+        "Gagal membuat staff di server."
+      );
 
-      setErrorMessage(typeof serverMessage === "string" ? serverMessage : JSON.stringify(serverMessage));
+      setErrorMessage(serverMessage);
     } finally {
       setIsLoading(false);
     }
@@ -201,6 +204,7 @@ function DataUser() {
   const openEditModal = (user) => {
     setFormData({
       id: user.id,
+      nik: user.nik || "",
       nip: user.nip || "",
       nama_lengkap: user.nama_lengkap || "",
       email: user.email || "",
@@ -259,12 +263,11 @@ function DataUser() {
     } catch (err) {
       console.error("Error update:", err);
       const responseData = err.response?.data;
-      const serverMessage = responseData?.detail || responseData?.message || responseData || err.message;
-      setErrorMessage(
-        typeof serverMessage === 'string'
-          ? serverMessage
-          : JSON.stringify(serverMessage)
+      const serverMessage = formatApiError(
+        responseData?.detail || responseData?.message || responseData || err.message,
+        "Gagal memperbarui data pengguna."
       );
+      setErrorMessage(serverMessage);
     } finally {
       setIsLoading(false);
     }
@@ -459,7 +462,7 @@ function DataUser() {
                   <div className="form-grid-2">
                     <div className="form-group-modal">
                       <label>NIP Pegawai*</label>
-                      <input type="text" name="nip" value={formData.nip || ""} onChange={handleInputChange} required placeholder="Masukkan NIP" />
+                      <input type="text" name="nip" value={formData.nip || ""} onChange={handleInputChange} required inputMode="numeric" pattern="[0-9]*" maxLength="18" placeholder="Masukkan NIP" />
                     </div>
                     
                     <div className="form-group-modal">
@@ -479,6 +482,8 @@ function DataUser() {
                   <div className="form-grid-2">
                     <div className="form-group-modal"><label>Nama Lengkap*</label><input type="text" name="nama_lengkap" value={formData.nama_lengkap || ""} onChange={handleInputChange} required /></div>
                     <div className="form-group-modal"><label>Email*</label><input type="email" name="email" value={formData.email || ""} onChange={handleInputChange} required /></div>
+                    <div className="form-group-modal"><label>NIK</label><input type="text" name="nik" value={formData.nik || ""} onChange={handleInputChange} inputMode="numeric" pattern="[0-9]*" maxLength="16" /></div>
+                    <div className="form-group-modal"><label>No. HP</label><input type="text" name="no_hp" value={formData.no_hp || ""} onChange={handleInputChange} /></div>
                     <div className="form-group-modal"><label>Alamat / Domisili*</label><input type="text" name="alamat" value={formData.alamat || ""} onChange={handleInputChange} required /></div>
                   </div>
                 </div>
@@ -560,6 +565,9 @@ function DataUser() {
                         name="nip" 
                         value={formData.nip} 
                         onChange={handleInputChange} 
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        maxLength="18"
                         readOnly 
                         style={{ backgroundColor: '#f1f5f9', cursor: 'not-allowed' }}
                       />
@@ -580,6 +588,8 @@ function DataUser() {
                   <div className="form-grid-2">
                     <div className="form-group-modal"><label>Nama Lengkap*</label><input type="text" name="nama_lengkap" value={formData.nama_lengkap} onChange={handleInputChange} required /></div>
                     <div className="form-group-modal"><label>Email Disetujui*</label><input type="email" name="email" value={formData.email} onChange={handleInputChange} required /></div>
+                    <div className="form-group-modal"><label>NIK</label><input type="text" name="nik" value={formData.nik || ""} onChange={handleInputChange} inputMode="numeric" pattern="[0-9]*" maxLength="16" /></div>
+                    <div className="form-group-modal"><label>No. HP</label><input type="text" name="no_hp" value={formData.no_hp || ""} onChange={handleInputChange} /></div>
                     <div className="form-group-modal"><label>Alamat / Domisili*</label><input type="text" name="alamat" value={formData.alamat} onChange={handleInputChange} required /></div>
                    
                     <div className="form-group-modal">

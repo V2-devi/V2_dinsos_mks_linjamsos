@@ -1,6 +1,21 @@
 from config.database import supabase
 from uuid import UUID
 
+def normalize_profile_identifiers(profile):
+    if isinstance(profile, list):
+        return [normalize_profile_identifiers(item) for item in profile]
+
+    if not isinstance(profile, dict):
+        return profile
+
+    normalized = dict(profile)
+    for field in ("nik", "nip", "nip_kepala_dinas"):
+        value = normalized.get(field)
+        if value is not None:
+            normalized[field] = str(value)
+
+    return normalized
+
 # =========================================================
 # GET PROFILE
 # =========================================================
@@ -32,7 +47,7 @@ def get_profile_service(user_id: UUID):
         if not result.data:
             return None
 
-        return result.data
+        return normalize_profile_identifiers(result.data)
 
     except Exception as e:
         print(f"GET PROFILE ERROR: {str(e)}")
@@ -72,7 +87,7 @@ def insert_user_profile(data):
                 "error": "Gagal menyimpan profile pengguna"
             }
 
-        return result.data
+        return normalize_profile_identifiers(result.data)
 
     except Exception as e:
         print("INSERT PROFILE ERROR:", str(e))
@@ -149,9 +164,22 @@ def update_user_profile(user_id: UUID, data):
         print("UPDATE RESULT:", result.data)
 
         if not result.data:
-            return {"error": "Update profile gagal atau tidak ada perubahan"}
+            current = supabase.table("pengguna") \
+                .select("*") \
+                .eq("id", clean_user_id) \
+                .single() \
+                .execute()
+            current_profile = normalize_profile_identifiers(current.data)
 
-        return result.data
+            if current_profile and all(
+                current_profile.get(field) == value
+                for field, value in payload.items()
+            ):
+                return [current_profile]
+
+            return {"error": "Profil tidak ditemukan atau perubahan tidak tersimpan"}
+
+        return normalize_profile_identifiers(result.data)
 
     except Exception as e:
 

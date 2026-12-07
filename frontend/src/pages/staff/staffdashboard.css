@@ -217,6 +217,25 @@ body { margin: 0; padding: 0; background-color: #f8fafc; font-family: 'Inter', s
 .table-wrapper { border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
 .table-responsive { overflow-x: auto; }
 .staff-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.usulan-bansos-table { min-width: 1350px; }
+.dtsen-data-table { min-width: 1300px; }
+.usulan-bansos-table th:nth-child(2),
+.usulan-bansos-table td:nth-child(2),
+.usulan-bansos-table th:nth-child(3),
+.usulan-bansos-table td:nth-child(3),
+.usulan-bansos-table th:nth-child(8),
+.usulan-bansos-table td:nth-child(8),
+.dtsen-data-table th:nth-child(-n+2),
+.dtsen-data-table td:nth-child(-n+2) {
+  white-space: nowrap;
+}
+.usulan-bansos-table th,
+.usulan-bansos-table td,
+.dtsen-data-table th,
+.dtsen-data-table td {
+  word-break: normal;
+  overflow-wrap: normal;
+}
 .staff-table th { background-color: #234a66; color: white; font-weight: 600; padding: 14px 16px; white-space: nowrap; }
 .staff-table td { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; color: #334155; background-color: white; }
 .staff-table tr:hover td { background-color: #f1f5f9; }

@@ -3,13 +3,15 @@ from dependencies.auth_dependency import get_current_user
 from config.database import supabase
 from services.auth_service import approve_user
 from services.admin_service import create_staff, update_user_service, delete_user_service
+from services.profile_service import normalize_profile_identifiers
 from schemas.staff_schema import StaffSchema, StaffUpdateSchema
 
 router = APIRouter(prefix="/admin", tags=["Admin"])
 
 @router.get("/users")
 def get_all_users():
-    return supabase.table("pengguna").select("*").execute().data
+    users = supabase.table("pengguna").select("*").execute().data
+    return normalize_profile_identifiers(users)
 
 
 @router.put("/update/{user_id}")

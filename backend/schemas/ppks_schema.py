@@ -1,5 +1,6 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from typing import Optional, List
+from schemas.identifiers import normalize_numeric_identifier
 
 class PPKS(BaseModel):
     nama_lengkap: str
@@ -14,3 +15,8 @@ class PPKS(BaseModel):
     catatan_verifikator: Optional[str] = None
 
     bukti_foto_ppks: Optional[List[str]] = []
+
+    @field_validator("nik", mode="before")
+    @classmethod
+    def normalize_nik(cls, value):
+        return normalize_numeric_identifier(value)

@@ -354,6 +354,12 @@
 }
 
 /* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .admin-dashboard-layout > .sidebar {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .admin-navbar { padding: 0 20px; }
   .nav-title { font-size: 12px; }

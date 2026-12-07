@@ -82,6 +82,29 @@ body { margin: 0; padding: 0; background-color: #f8fafc; font-family: 'Inter', s
 .table-wrapper { border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
 .table-responsive { overflow-x: auto; }
 .verifikator-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.verifikator-bansos-table { min-width: 1250px; }
+.verifikator-bansos-history-table { min-width: 1150px; }
+.verifikator-bansos-table th:nth-child(2),
+.verifikator-bansos-table td:nth-child(2),
+.verifikator-bansos-table th:nth-child(3),
+.verifikator-bansos-table td:nth-child(3),
+.verifikator-bansos-table th:nth-child(8),
+.verifikator-bansos-table td:nth-child(8),
+.verifikator-bansos-history-table th:nth-child(2),
+.verifikator-bansos-history-table td:nth-child(2),
+.verifikator-bansos-history-table th:nth-child(3),
+.verifikator-bansos-history-table td:nth-child(3),
+.verifikator-bansos-history-table th:nth-child(7),
+.verifikator-bansos-history-table td:nth-child(7) {
+  white-space: nowrap;
+}
+.verifikator-bansos-table th,
+.verifikator-bansos-table td,
+.verifikator-bansos-history-table th,
+.verifikator-bansos-history-table td {
+  word-break: normal;
+  overflow-wrap: normal;
+}
 .verifikator-table th { background-color: #234a66; color: white; font-weight: 600; padding: 14px 16px; white-space: nowrap; }
 .verifikator-table td { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; color: #334155; background-color: white; }
 .verifikator-table tr:hover td { background-color: #f8fafc; }

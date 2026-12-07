@@ -1,6 +1,7 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from datetime import datetime
 from typing import Optional
+from schemas.identifiers import normalize_numeric_identifier
 
 class PengusulanCreate(BaseModel):
     id: Optional[int] = None
@@ -10,9 +11,14 @@ class PengusulanCreate(BaseModel):
     alamat: str
     kecamatan: str
     kelurahan: str
-    nik:int
+    nik: str
     status_pengusulan: str
 
     nama_kepala_keluarga: str   
     jenis_bansos: str
+
+    @field_validator("nik", mode="before")
+    @classmethod
+    def normalize_nik(cls, value):
+        return normalize_numeric_identifier(value)
   

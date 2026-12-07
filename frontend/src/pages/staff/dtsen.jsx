@@ -1464,7 +1464,7 @@ const handleUpdateStatusPPKS = async (e, statusBaru) => {
 
           <div className="table-wrapper">
             <div className="table-responsive">
-              <table className="staff-table">
+              <table className="staff-table dtsen-data-table">
                 <thead>
                   <tr>
                     <th>No. KK</th>
@@ -1504,7 +1504,7 @@ const handleUpdateStatusPPKS = async (e, statusBaru) => {
                       </td>
                     </tr>
                   )) : (
-                    <tr><td colSpan="9" style={{ textAlign: 'center', padding: '30px', color: '#64748b' }}>Tidak ada data keluarga yang cocok dengan pencarian Anda.</td></tr>
+                    <tr><td colSpan="10" style={{ textAlign: 'center', padding: '30px', color: '#64748b' }}>Tidak ada data keluarga yang cocok dengan pencarian Anda.</td></tr>
                   )}
                 </tbody>
               </table>
@@ -2000,7 +2000,7 @@ const handleUpdateStatusPPKS = async (e, statusBaru) => {
               <form onSubmit={handleAddDtsen}>
                 <div className="form-grid-2">
                   <div className="form-group-modal"><label>No. Kartu Keluarga (KK)*</label><input type="text" name="no_kk" value={formDtsen.no_kk} onChange={(e) => setFormDtsen({...formDtsen, no_kk: e.target.value})} required maxLength="16" placeholder="Masukkan 16 Digit KK"/></div>
-                  <div className="form-group-modal"><label>NIK Kepala Keluarga*</label><input type="text" name="nik" value={formDtsen.nik} onChange={(e) => setFormDtsen({...formDtsen, nik: e.target.value})} required maxLength="16" placeholder="Masukkan 16 Digit NIK"/></div>
+                  <div className="form-group-modal"><label>NIK Kepala Keluarga*</label><input type="text" name="nik" value={formDtsen.nik} onChange={(e) => setFormDtsen({...formDtsen, nik: e.target.value})} required inputMode="numeric" pattern="[0-9]*" maxLength="16" placeholder="Masukkan 16 Digit NIK"/></div>
                 </div>
                 <div className="form-grid-2">
                   <div className="form-group-modal"><label>Nama Kepala Keluarga*</label><input type="text" name="nama_kepala_keluarga" value={formDtsen.nama_kepala_keluarga} onChange={(e) => setFormDtsen({...formDtsen, nama_kepala_keluarga: e.target.value})} required placeholder="Sesuai KTP"/></div>
@@ -2057,7 +2057,7 @@ const handleUpdateStatusPPKS = async (e, statusBaru) => {
                 <div className="modal-section">
                   <h3 className="section-subtitle" style={{ color: '#2563eb', borderBottom: '1px solid #bfdbfe', paddingBottom: '8px', marginBottom: '15px' }}>Data Pribadi</h3>
                   <div className="form-grid-2">
-                    <div className="form-group-modal"><label>NIK*</label><input type="text" name="nik" value={formAnggota.nik} onChange={(e) => setFormAnggota({...formAnggota, nik: e.target.value})} required maxLength="16" placeholder="Ketik NIK..." /></div>
+                    <div className="form-group-modal"><label>NIK*</label><input type="text" name="nik" value={formAnggota.nik} onChange={(e) => setFormAnggota({...formAnggota, nik: e.target.value})} required inputMode="numeric" pattern="[0-9]*" maxLength="16" placeholder="Ketik NIK..." /></div>
                     <div className="form-group-modal"><label>Nama Lengkap*</label><input type="text" name="nama_anggota_keluarga" value={formAnggota.nama_anggota_keluarga} onChange={(e) => setFormAnggota({...formAnggota, nama_anggota_keluarga: e.target.value})} required placeholder="Ketik Nama..." /></div>
                     <div className="form-group-modal"><label>Hubungan Keluarga*</label><div className="select-container-custom"><select name="hubungan_keluarga" value={formAnggota.hubungan_keluarga} onChange={(e) => setFormAnggota({...formAnggota, hubungan_keluarga: e.target.value})} required><option value="" hidden>Pilih Hubungan</option><option>Kepala Keluarga</option><option>Istri</option><option>Anak</option><option>Lainnya</option></select></div></div>
                     <div className="form-group-modal"><label>Status Keadaan*</label><div className="select-container-custom"><select name="status_keadaan" value={formAnggota.status_keadaan} onChange={(e) => setFormAnggota({...formAnggota, status_keadaan: e.target.value})} required><option value="Hidup">Hidup</option><option value="Meninggal">Meninggal</option></select></div></div>
@@ -2169,7 +2169,7 @@ const handleUpdateStatusPPKS = async (e, statusBaru) => {
                 <div className="modal-section">
                   <h3 className="section-subtitle">Data Pribadi</h3>
                   <div className="form-grid-2">
-                    <div className="form-group-modal"><label>NIK</label><input type="text" name="nik" value={selectedAnggotaData.nik} onChange={handleEditAnggotaChange} /></div>
+                    <div className="form-group-modal"><label>NIK</label><input type="text" name="nik" value={selectedAnggotaData.nik} onChange={handleEditAnggotaChange} inputMode="numeric" pattern="[0-9]*" maxLength="16" /></div>
                     <div className="form-group-modal"><label>Nama Lengkap</label><input type="text" name="nama_anggota_keluarga" value={selectedAnggotaData.nama_anggota_keluarga} onChange={handleEditAnggotaChange} /></div>
                     <div className="form-group-modal"><label>Hubungan Keluarga</label><div className="select-container-custom"><select name="hubungan_keluarga" value={selectedAnggotaData.hubungan_keluarga} onChange={handleEditAnggotaChange}><option>Kepala Keluarga</option><option>Istri</option><option>Anak</option><option>Lainnya</option></select></div></div>
                     <div className="form-group-modal"><label>Status Keadaan</label><div className="select-container-custom"><select name="status_keadaan" value={selectedAnggotaData.status_keadaan} onChange={handleEditAnggotaChange}><option value="Hidup">Hidup</option><option value="Meninggal">Meninggal</option></select></div></div>
@@ -2361,7 +2361,7 @@ const handleUpdateStatusPPKS = async (e, statusBaru) => {
                   <div className="form-group-modal"><label>Tanggal Penemuan*</label><input type="date" name="tanggal_penemuan" value={formPPKS.tanggal_penemuan} onChange={(e) => setFormPPKS({...formPPKS, tanggal_penemuan: e.target.value})} required /></div>
                 </div>
                 <div className="form-grid-2">
-                  <div className="form-group-modal"><label>NIK (Bila Diketahui)</label><input type="text" name="nik" value={formPPKS.nik} onChange={(e) => setFormPPKS({...formPPKS, nik: e.target.value})} maxLength="16" placeholder="Kosongkan jika tidak ada" /></div>
+                  <div className="form-group-modal"><label>NIK (Bila Diketahui)</label><input type="text" name="nik" value={formPPKS.nik} onChange={(e) => setFormPPKS({...formPPKS, nik: e.target.value})} inputMode="numeric" pattern="[0-9]*" maxLength="16" placeholder="Kosongkan jika tidak ada" /></div>
                   <div className="form-group-modal"><label>Nama (Bila Diketahui)</label><input type="text" name="nama" value={formPPKS.nama_lengkap} onChange={(e) => setFormPPKS({...formPPKS, nama_lengkap: e.target.value})} placeholder="Contoh: Bapak Fulan" /></div>
                 </div>
                 <div className="form-grid-2">

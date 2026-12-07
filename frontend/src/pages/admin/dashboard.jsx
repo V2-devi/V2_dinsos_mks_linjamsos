@@ -18,9 +18,28 @@ function AdminDashboard() {
 
   // === STATE DATA PENGGUNA (DARI DATABASE) ===
   const [users, setUsers] = useState([]);
+  const [currentAdmin, setCurrentAdmin] = useState({
+    nama_lengkap: "Administrator",
+    nip: "-"
+  });
 
   useEffect(() => {
     fetchUsers();
+  }, []);
+
+  useEffect(() => {
+    const savedUserData = localStorage.getItem("user");
+    if (!savedUserData) return;
+
+    try {
+      const savedUser = JSON.parse(savedUserData);
+      setCurrentAdmin({
+        nama_lengkap: savedUser.nama_lengkap || "Administrator",
+        nip: savedUser.nip || "-"
+      });
+    } catch (error) {
+      console.error("Gagal membaca profil admin:", error);
+    }
   }, []);
 
 const fetchUsers = async () => {
@@ -95,8 +114,8 @@ const fetchUsers = async () => {
             </svg>
           </div>
           <div className="profile-info">
-            <span className="profile-name">Administrator</span>
-            <span className="profile-nik">Akun Admin</span>
+            <span className="profile-name">{currentAdmin.nama_lengkap}</span>
+            <span className="profile-nik">{currentAdmin.nip}</span>
           </div>
         </button>
 
@@ -112,12 +131,6 @@ const fetchUsers = async () => {
               <path strokeLinecap="round" strokeLinejoin="round" d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m16 0v-2a4 4 0 00-3-3.87M12 7a4 4 0 11-8 0 4 4 0 018 0zm8 4a4 4 0 10-3-6.87"></path>
             </svg>
             Data Pengguna
-          </button>
-          <button className="menu-item" onClick={() => navigate("/adminprofile")}>
-            <svg className="menu-icon" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 12a4 4 0 100-8 4 4 0 000 8zm-8 9a8 8 0 0116 0"></path>
-            </svg>
-            Profil Admin
           </button>
           <button className="menu-item admin-logout-item" onClick={() => navigate("/login")}>
             <svg className="menu-icon" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

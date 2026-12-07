@@ -1,7 +1,7 @@
 from config.database import supabase
 from postgrest.exceptions import APIError
 from services.email_service import send_approval_email, send_staff_account_email
-from services.profile_service import insert_user_profile
+from services.profile_service import insert_user_profile, normalize_profile_identifiers
 import secrets
 
 
@@ -97,6 +97,9 @@ def create_staff(data):
 
         auth_user_id = str(user.id)
 
+        raw_status = str(data.status or "menunggu").strip().lower()
+        is_active = raw_status in {"disetujui", "approved", "aktif", "active"}
+
         # ====================================
         # SIMPAN PROFILE
         # ====================================
@@ -109,9 +112,13 @@ def create_staff(data):
             "role": data.role,
             "alamat": data.alamat,
             "no_hp": data.no_hp,
+            "instansi": data.instansi,
+            "alamat_instansi": data.alamat_instansi,
+            "nama_kepala_dinas": data.nama_kepala_dinas,
+            "nip_kepala_dinas": data.nip_kepala_dinas,
             "wilayah_kerja": data.wilayah_kerja,
-            "status": "disetujui",
-            "is_active": True
+            "status": "disetujui" if is_active else "menunggu",
+            "is_active": is_active
         })
 
         if isinstance(result, dict) and result.get("error"):
@@ -245,7 +252,7 @@ def update_user_service(user_id, data):
 
             # Update valid, tapi tidak ada perubahan baru untuk diterapkan.
             # Kembalikan data user saat ini sebagai respons sukses.
-            return existing.data
+            return normalize_profile_identifiers(existing.data)
 
         # =====================================
         # EMAIL APPROVAL
@@ -276,7 +283,7 @@ def update_user_service(user_id, data):
 
                 print("EMAIL ERROR:", str(email_error))
 
-        return result.data
+        return normalize_profile_identifiers(result.data)
 
     except Exception as e:
 

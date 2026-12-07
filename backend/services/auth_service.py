@@ -1,5 +1,9 @@
 ﻿from config.auth import sign_in
-from services.profile_service import insert_user_profile, get_user_by_email
+from services.profile_service import (
+    insert_user_profile,
+    get_user_by_email,
+    normalize_profile_identifiers,
+)
 from config.database import supabase
 import os
 from dotenv import load_dotenv
@@ -39,7 +43,13 @@ def register_user(data):
             "options": {
 
                 "data": {
+                    "nama_lengkap": data.nama_lengkap,
+                    "nik": data.nik,
+                    "nip": data.nip,
                     "role": data.role,
+                    "no_hp": data.no_hp,
+                    "alamat": data.alamat,
+                    "wilayah_kerja": data.wilayah_kerja,
                 },
 
                 "email_redirect_to": f"{FRONTEND_URL}/verify"
@@ -60,7 +70,7 @@ def register_user(data):
         # ====================================
         # INSERT PROFILE KE TABEL PENGGUNA
         # ====================================
-        insert_user_profile({
+        profile_result = insert_user_profile({
 
             "id": str(user.id),
 
@@ -81,6 +91,20 @@ def register_user(data):
             "wilayah_kerja": data.wilayah_kerja
 
         })
+
+        if isinstance(profile_result, dict) and profile_result.get("error"):
+            try:
+                supabase.auth.admin.delete_user(str(user.id))
+            except Exception as cleanup_error:
+                print("REGISTER AUTH CLEANUP ERROR:", str(cleanup_error))
+            return {"error": profile_result["error"]}
+
+        if not profile_result:
+            try:
+                supabase.auth.admin.delete_user(str(user.id))
+            except Exception as cleanup_error:
+                print("REGISTER AUTH CLEANUP ERROR:", str(cleanup_error))
+            return {"error": "Gagal menyimpan profil pengguna"}
 
         return {
             "message":
@@ -183,7 +207,7 @@ def login_user(data):
         # =====================================
         # AMBIL USER
         # =====================================
-        user = profile.data[0]
+        user = normalize_profile_identifiers(profile.data[0])
 
         print("USER:", user)
 

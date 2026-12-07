@@ -75,10 +75,10 @@ function ValidasiBansos({
 
           <div className="table-wrapper">
             <div className="table-responsive">
-              <table className="verifikator-table">
+              <table className="verifikator-table verifikator-bansos-table">
                 <thead>
                   <tr>
-                    <th>Nama Kepala Keluarga</th>
+                    <th>Nama Kepala<br />Keluarga</th>
                     <th>NIK</th>
                     <th>No. KK</th>
                     <th>Kecamatan</th>
@@ -120,10 +120,10 @@ function ValidasiBansos({
         <div className="outline-box">
           <div className="table-wrapper">
             <div className="table-responsive">
-              <table className="verifikator-table">
+              <table className="verifikator-table verifikator-bansos-history-table">
                 <thead>
                   <tr>
-                    <th>Nama Kepala Keluarga</th>
+                    <th>Nama Kepala<br />Keluarga</th>
                     <th>NIK</th>
                     <th>No. KK</th>
                     <th>Kecamatan</th>

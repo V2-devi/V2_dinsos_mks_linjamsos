@@ -1,6 +1,7 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from typing import Optional
 from datetime import datetime
+from schemas.identifiers import normalize_numeric_identifier
 
 # =========================================
 # CREATE ANGGOTA
@@ -22,6 +23,11 @@ class Anggota(BaseModel):
     kondisi_khusus: Optional[str] = None
 
     surat_kematian: Optional[str] = None
+
+    @field_validator("nik", mode="before")
+    @classmethod
+    def normalize_nik(cls, value):
+        return normalize_numeric_identifier(value)
 
 # =========================================
 # UPDATE KONDISI KHUSUS
@@ -45,5 +51,9 @@ class UpdateKondisiKhusus(BaseModel):
 
     surat_kematian: Optional[str] = None
 
+    @field_validator("nik", mode="before")
+    @classmethod
+    def normalize_nik(cls, value):
+        return normalize_numeric_identifier(value)
 
    

@@ -248,6 +248,8 @@ function Register() {
                     value={formData.nik}
                     onChange={handleChange}
                     placeholder="16 digit angka"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
                     maxLength="16"
                     required
                   />
@@ -261,6 +263,8 @@ function Register() {
                     value={formData.nip}
                     onChange={handleChange}
                     placeholder="18 digit angka (Kosongkan jika bukan PNS)"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
                     maxLength="18"
                   />
                 </div>
