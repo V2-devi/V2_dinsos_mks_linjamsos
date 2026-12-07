@@ -1906,7 +1906,7 @@ const handleUpdateStatusPPKS = async (e, statusBaru) => {
           
           <div className="table-wrapper">
             <div className="table-responsive">
-              <table className="staff-table">
+              <table className="staff-table ppks-data-table">
                 <thead>
                   <tr>
                     <th>NIK</th>
@@ -1930,9 +1930,15 @@ const handleUpdateStatusPPKS = async (e, statusBaru) => {
                       <td>{item.kecamatan}</td>
                       <td>{item.kelurahan || "-"}</td>
                       <td>{item.lokasi_penemuan}</td>
-                      <td>{item.tanggal_penemuan}</td>
+                      <td>{formatDateIndo(item.tanggal_penemuan)}</td>
                       <td style={{ textAlign: "center" }}>
-                        <span className={`badge-ppks ${item.status_penanganan === 'Kasus Aktif' ? 'badge-aktif' : 'badge-menunggu'}`}>{item.status_penanganan}</span>
+                        <span className={`badge-ppks ${
+                          item.status_penanganan === "Kasus Aktif"
+                            ? "badge-aktif"
+                            : item.status_penanganan === "Selesai Ditangani"
+                            ? "badge-selesai"
+                            : "badge-menunggu"
+                        }`}>{item.status_penanganan || "-"}</span>
                       </td>
 
 {/* 
@@ -1978,7 +1984,7 @@ const handleUpdateStatusPPKS = async (e, statusBaru) => {
                     
                     </tr>
                   )) : (
-                    <tr><td colSpan="9" style={{ textAlign: 'center', padding: '30px', color: '#64748b' }}>Tidak ada data PPKS yang cocok.</td></tr>
+                    <tr><td colSpan={10} style={{ textAlign: 'center', padding: '30px', color: '#64748b' }}>Tidak ada data PPKS yang cocok.</td></tr>
                   )}
                 </tbody>
               </table>
