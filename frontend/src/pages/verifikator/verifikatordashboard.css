@@ -88,8 +88,9 @@ body { margin: 0; padding: 0; background-color: #f8fafc; font-family: 'Inter', s
 .verifikator-ppks-table td,
 .verifikator-ppks-history-table th,
 .verifikator-ppks-history-table td {
+  white-space: normal;
   word-break: normal;
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
   vertical-align: middle;
 }
 .verifikator-ppks-table th:nth-child(1),
@@ -97,8 +98,10 @@ body { margin: 0; padding: 0; background-color: #f8fafc; font-family: 'Inter', s
 .verifikator-ppks-history-table th:nth-child(1),
 .verifikator-ppks-history-table td:nth-child(1),
 .ppks-nik-column {
-  width: 150px;
+  width: 180px;
   white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.2px;
 }
