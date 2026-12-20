@@ -320,6 +320,19 @@ const handleExport = () => {
   const handleAddSubmit = async (e) => {
     e.preventDefault();
     try {
+      const noKk = String(formData.no_kk).trim();
+      const { data: dtsenData, error: dtsenError } = await supabase
+        .from('keluarga')
+        .select('no_kk')
+        .eq('no_kk', noKk)
+        .limit(1);
+
+      if (dtsenError) throw dtsenError;
+      if (!dtsenData || dtsenData.length === 0) {
+        alert('Usulan bansos hanya dapat dibuat untuk KK yang sudah terdaftar di DTSEN.');
+        return;
+      }
+
       const { data, error } = await supabase.from('pengusulan_bansos').insert([{
         nama_kepala_keluarga: formData.nama_kepala_keluarga, nik: formData.nik || null, no_kk: formData.no_kk || null,
         kecamatan: formData.kecamatan, kelurahan: formData.kelurahan, alamat: formData.alamat, 

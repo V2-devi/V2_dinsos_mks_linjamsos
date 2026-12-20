@@ -2,6 +2,14 @@ from config.database import supabase
 from schemas.bansos_schema import PengusulanCreate
 
 def create_pengusulan(data: PengusulanCreate):
+    dtsen = supabase.table("keluarga") \
+        .select("no_kk") \
+        .eq("no_kk", str(data.no_kk)) \
+        .limit(1) \
+        .execute()
+
+    if not dtsen.data:
+        raise ValueError("Usulan bansos hanya dapat dibuat untuk KK yang sudah terdaftar di DTSEN.")
 
     result = supabase.table("pengusulan_bansos").insert({
         "no_kk": data.no_kk,

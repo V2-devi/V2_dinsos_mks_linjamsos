@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from services.bansos_service import (
     get_pengusulan_service,
     approve_pengusulan_service,
@@ -11,7 +11,10 @@ router = APIRouter(prefix="/bansos", tags=["Bansos"])
 
 @router.post("/pengusulan")
 def create(data: PengusulanCreate):
-    return create_pengusulan(data)
+    try:
+        return create_pengusulan(data)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
 @router.get("/pengusulan")
 def get_pengusulan():
