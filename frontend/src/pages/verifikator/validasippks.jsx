@@ -112,10 +112,10 @@ function ValidasiPPKS({
 
           <div className="table-wrapper">
             <div className="table-responsive">
-              <table className="verifikator-table">
+              <table className="verifikator-table verifikator-ppks-table">
                 <thead>
                   <tr>
-                    <th>NIK</th>
+                    <th className="ppks-nik-column">NIK</th>
                     <th>Nama</th>
                     <th>Kategori PPKS</th>
                     <th>Kecamatan</th>
@@ -129,7 +129,7 @@ function ValidasiPPKS({
                 <tbody>
                   {filteredPpksList.length > 0 ? filteredPpksList.map((item) => (
                     <tr key={item.id}>
-                      <td>{item.nik || "-"}</td>
+                      <td className="ppks-nik-column">{item.nik || "-"}</td>
                       <td style={{ fontWeight: '600' }}>{item.nama_lengkap || "Tanpa Identitas"}</td>
                       <td>{item.kategori_ppks}</td>
 
@@ -158,10 +158,10 @@ function ValidasiPPKS({
   <div className="outline-box">
     <div className="table-wrapper">
       <div className="table-responsive">
-        <table className="verifikator-table">
+        <table className="verifikator-table verifikator-ppks-history-table">
         <thead>
           <tr>
-            <th>NIK</th> {/* Kolom NIK baru */}
+            <th className="ppks-nik-column">NIK</th> {/* Kolom NIK baru */}
             <th>Nama</th> {/* Kolom Nama saja */}
             <th>Kategori PPKS</th>
             <th>Kecamatan</th>
@@ -175,7 +175,7 @@ function ValidasiPPKS({
         <tbody>
           {riwayatPpksList.length > 0 ? riwayatPpksList.map((item) => (
             <tr key={item.id}>
-              <td>{item.nik || "-"}</td> {/* NIK terpisah di sini */}
+              <td className="ppks-nik-column">{item.nik || "-"}</td> {/* NIK terpisah di sini */}
               <td style={{ fontWeight: '600' }}>{item.nama_lengkap || "Tanpa Identitas"}</td> {/* Nama saja */}
               <td>{item.kategori_ppks}</td> {/* Pastikan key-nya sesuai database Anda */}
               <td>{item.kecamatan}</td>
