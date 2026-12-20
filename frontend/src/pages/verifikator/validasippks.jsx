@@ -136,7 +136,7 @@ function ValidasiPPKS({
                       <td>{item.kecamatan}</td>
                       <td>{item.kelurahan || "-"}</td>
                       <td>{item.lokasi_penemuan}</td>
-                      <td>{item.tanggal_penemuan}</td>
+                      <td>{formatDateIndo(item.tanggal_penemuan)}</td>
                       <td style={{ textAlign: "center" }}>
                         <span className="badge-status-v waiting">{item.status_penanganan}</span>
                       </td>

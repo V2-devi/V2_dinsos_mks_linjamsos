@@ -169,6 +169,15 @@ body { margin: 0; padding: 0; background-color: #f8fafc; font-family: 'Inter', s
 .verifikator-ppks-history-table th:nth-child(7),
 .verifikator-ppks-history-table td:nth-child(7) {
   width: 150px;
+  white-space: nowrap;
+}
+.verifikator-ppks-table th:nth-child(8),
+.verifikator-ppks-table td:nth-child(8),
+.verifikator-ppks-history-table th:nth-child(8),
+.verifikator-ppks-history-table td:nth-child(8) {
+  width: 170px;
+  text-align: center;
+  white-space: nowrap;
 }
 .verifikator-ppks-table th:nth-child(9),
 .verifikator-ppks-table td:nth-child(9) {
