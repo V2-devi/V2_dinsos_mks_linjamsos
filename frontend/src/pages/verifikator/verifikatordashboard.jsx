@@ -240,6 +240,17 @@ const handleValidasiBansos = async (e, statusKeputusan) => {
     return alert("⚠️ Pilih data terlebih dahulu.");
   }
 
+  const variabelAsetLengkap = asetKeluarga &&
+    typeof asetKeluarga === 'object' &&
+    Array.from({ length: 39 }, (_, index) => `v${String(index + 1).padStart(2, '0')}`)
+      .every((key) => asetKeluarga[key] !== null &&
+        asetKeluarga[key] !== undefined &&
+        String(asetKeluarga[key]).trim() !== '');
+
+  if (!variabelAsetLengkap) {
+    return alert("Validasi bansos tidak dapat dilakukan. Data 39 Variabel Aset DTSEN untuk keluarga ini belum lengkap.");
+  }
+
   try {
     // 1. DEBUG: Lihat apa yang sebenarnya diterima fungsi ini
     console.log("🔍 Status yang diterima dari UI:", statusKeputusan);
@@ -719,7 +730,11 @@ const handleOpenVerifikasi = (item) => {
   </p>
 
   {/* 🛡️ PENGAMAN: Cek apakah asetKeluarga adalah object DAN tidak kosong */}
-{asetKeluarga && typeof asetKeluarga === 'object' && Object.keys(asetKeluarga).length > 0 ? (
+{asetKeluarga && typeof asetKeluarga === 'object' && Array.from({ length: 39 }, (_, index) => `v${String(index + 1).padStart(2, '0')}`).every((key) =>
+  asetKeluarga[key] !== null &&
+  asetKeluarga[key] !== undefined &&
+  String(asetKeluarga[key]).trim() !== ''
+) ? (
   <div className="form-grid-2" style={{
     backgroundColor: '#f8fafc', padding: '15px', borderRadius: '8px',
     border: '1px solid #e2e8f0', gap: '10px 20px', fontSize: '13px'
@@ -776,8 +791,8 @@ const handleOpenVerifikasi = (item) => {
                   <textarea rows="3" value={catatanValidasi} onChange={(e) => setCatatanValidasi(e.target.value)} style={{ border: '1px solid #cbd5e1', borderRadius: '8px', padding: '12px', width: '100%', outline: 'none', resize: 'vertical' }} placeholder="Isi catatan jika data dikembalikan ke Staf untuk diperbaiki atau alasan kelayakan..."></textarea>
                 </div>
                 <div className="modal-actions" style={{ gap: '20px', display: 'flex' }}>
-                  <button type="button" className="btn-modal-danger" style={{ flex: 1, padding: '15px' }} onClick={(e) => handleValidasiBansos(e, "Tidak Layak")}>Tolak (Tidak Layak)</button>
-                  <button type="button" className="btn-modal-submit" style={{ flex: 1, padding: '15px' }} onClick={(e) => handleValidasiBansos(e, "Layak")}>Validasi & Setujui (Layak)</button>
+                  <button type="button" className="btn-modal-danger" disabled={!asetKeluarga || !Array.from({ length: 39 }, (_, index) => `v${String(index + 1).padStart(2, '0')}`).every((key) => asetKeluarga[key] !== null && asetKeluarga[key] !== undefined && String(asetKeluarga[key]).trim() !== '')} style={{ flex: 1, padding: '15px', opacity: (!asetKeluarga || !Array.from({ length: 39 }, (_, index) => `v${String(index + 1).padStart(2, '0')}`).every((key) => asetKeluarga[key] !== null && asetKeluarga[key] !== undefined && String(asetKeluarga[key]).trim() !== '')) ? 0.55 : 1, cursor: (!asetKeluarga || !Array.from({ length: 39 }, (_, index) => `v${String(index + 1).padStart(2, '0')}`).every((key) => asetKeluarga[key] !== null && asetKeluarga[key] !== undefined && String(asetKeluarga[key]).trim() !== '')) ? 'not-allowed' : 'pointer' }} onClick={(e) => handleValidasiBansos(e, "Tidak Layak")}>Tolak (Tidak Layak)</button>
+                  <button type="button" className="btn-modal-submit" disabled={!asetKeluarga || !Array.from({ length: 39 }, (_, index) => `v${String(index + 1).padStart(2, '0')}`).every((key) => asetKeluarga[key] !== null && asetKeluarga[key] !== undefined && String(asetKeluarga[key]).trim() !== '')} style={{ flex: 1, padding: '15px', opacity: (!asetKeluarga || !Array.from({ length: 39 }, (_, index) => `v${String(index + 1).padStart(2, '0')}`).every((key) => asetKeluarga[key] !== null && asetKeluarga[key] !== undefined && String(asetKeluarga[key]).trim() !== '')) ? 0.55 : 1, cursor: (!asetKeluarga || !Array.from({ length: 39 }, (_, index) => `v${String(index + 1).padStart(2, '0')}`).every((key) => asetKeluarga[key] !== null && asetKeluarga[key] !== undefined && String(asetKeluarga[key]).trim() !== '')) ? 'not-allowed' : 'pointer' }} onClick={(e) => handleValidasiBansos(e, "Layak")}>Validasi & Setujui (Layak)</button>
                 </div>
               </div>
             </div>

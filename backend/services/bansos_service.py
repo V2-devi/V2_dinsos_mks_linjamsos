@@ -84,6 +84,21 @@ def approve_pengusulan_service(id: str):
     if not item:
         raise Exception("Data tidak ditemukan")
 
+    aset = supabase.table("aset_keluarga") \
+        .select("*") \
+        .eq("no_kk", str(item["no_kk"])) \
+        .limit(1) \
+        .execute()
+
+    aset_data = aset.data[0] if aset.data else None
+    variabel_lengkap = aset_data and all(
+        aset_data.get(f"v{index:02d}") is not None and
+        str(aset_data.get(f"v{index:02d}")).strip() != ""
+        for index in range(1, 40)
+    )
+    if not variabel_lengkap:
+        raise ValueError("Validasi bansos tidak dapat dilakukan. Data 39 Variabel Aset DTSEN untuk keluarga ini belum lengkap.")
+
     # update status
     supabase.table("pengusulan_bansos") \
         .update({"status_pengusulan": "Layak"}) \
@@ -100,6 +115,31 @@ def approve_pengusulan_service(id: str):
 
 
 def reject_pengusulan_service(id: str):
+    res = supabase.table("pengusulan_bansos") \
+        .select("no_kk") \
+        .eq("id", id) \
+        .single() \
+        .execute()
+
+    item = res.data
+    if not item:
+        raise Exception("Data tidak ditemukan")
+
+    aset = supabase.table("aset_keluarga") \
+        .select("*") \
+        .eq("no_kk", str(item["no_kk"])) \
+        .limit(1) \
+        .execute()
+
+    aset_data = aset.data[0] if aset.data else None
+    variabel_lengkap = aset_data and all(
+        aset_data.get(f"v{index:02d}") is not None and
+        str(aset_data.get(f"v{index:02d}")).strip() != ""
+        for index in range(1, 40)
+    )
+    if not variabel_lengkap:
+        raise ValueError("Validasi bansos tidak dapat dilakukan. Data 39 Variabel Aset DTSEN untuk keluarga ini belum lengkap.")
+
     supabase.table("pengusulan_bansos") \
         .update({"status_pengusulan": "Tidak Layak"}) \
         .eq("id", id) \

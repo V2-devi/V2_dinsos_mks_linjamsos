@@ -22,11 +22,17 @@ def get_pengusulan():
 
 @router.put("/pengusulan/{id}/approve")
 def approve_pengusulan(id: str):
-    return approve_pengusulan_service(id)
+    try:
+        return approve_pengusulan_service(id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
 @router.put("/pengusulan/{id}/reject")
 def reject_pengusulan(id: str):
-    return reject_pengusulan_service(id)
+    try:
+        return reject_pengusulan_service(id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
 
 
