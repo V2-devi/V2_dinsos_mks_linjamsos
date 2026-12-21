@@ -1,4 +1,4 @@
-from config.database import supabase
+from config.database import supabase, supabase_admin
 from postgrest.exceptions import APIError
 from services.email_service import send_approval_email, send_staff_account_email
 from services.profile_service import insert_user_profile, normalize_profile_identifiers
@@ -63,7 +63,7 @@ def create_staff(data):
             return {"error": "Email sudah terdaftar di sistem. Gunakan email lain."}
 
         try:
-            auth_users = supabase.auth.admin.list_users()
+            auth_users = supabase_admin.auth.admin.list_users()
             if getattr(auth_users, "users", None):
                 for user in auth_users.users:
                     if getattr(user, "email", "").strip().lower() == email:
@@ -81,7 +81,7 @@ def create_staff(data):
         # ====================================
         # BUAT USER AUTH
         # ====================================
-        auth_user = supabase.auth.admin.create_user({
+        auth_user = supabase_admin.auth.admin.create_user({
             "email": email,
             "password": temporary_password,
             "email_confirm": True
@@ -123,14 +123,14 @@ def create_staff(data):
 
         if isinstance(result, dict) and result.get("error"):
             try:
-                supabase.auth.admin.delete_user(auth_user_id)
+                supabase_admin.auth.admin.delete_user(auth_user_id)
             except Exception as cleanup_error:
                 print("AUTH CLEANUP ERROR:", str(cleanup_error))
             return {"error": result["error"]}
 
         if not result:
             try:
-                supabase.auth.admin.delete_user(auth_user_id)
+                supabase_admin.auth.admin.delete_user(auth_user_id)
             except Exception as cleanup_error:
                 print("AUTH CLEANUP ERROR:", str(cleanup_error))
             return {"error": "Gagal menyimpan profil pengguna"}
@@ -154,7 +154,7 @@ def create_staff(data):
         print("CREATE STAFF ERROR:", str(e))
         if auth_user_id:
             try:
-                supabase.auth.admin.delete_user(auth_user_id)
+                supabase_admin.auth.admin.delete_user(auth_user_id)
             except Exception as cleanup_error:
                 print("AUTH CLEANUP ERROR:", str(cleanup_error))
         return {"error": str(e)}
@@ -320,7 +320,7 @@ def delete_user_service(user_id: str):
             }
 
         try:
-            auth_delete_result = supabase.auth.admin.delete_user(normalized_user_id)
+            auth_delete_result = supabase_admin.auth.admin.delete_user(normalized_user_id)
         except Exception as auth_error:
             return {
                 "success": False,
